@@ -1,0 +1,74 @@
+﻿@model StokTakipSistemi.Models.Urun
+
+@{
+    ViewData["Title"] = "Ürün Sil";
+}
+
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">🗑️ Ürün Sil</h1>
+
+    <div class="dashboard-chart mt-4">
+
+        <div class="alert alert-danger">
+            <strong>⚠️ Dikkat!</strong>
+            Bu ürünü silmek istediğine emin misin?
+        </div>
+
+        <div class="mb-4">
+
+            <p>
+                <strong>Ürün ID:</strong>
+                @Model.UrunID
+            </p>
+
+            <p>
+                <strong>Ürün Adı:</strong>
+                @Model.UrunAdi
+            </p>
+
+            <p>
+                <strong>Fiyat:</strong>
+                @Model.Fiyat TL
+            </p>
+
+            <p>
+                <strong>Stok:</strong>
+                @Model.Stok
+            </p>
+
+            <p>
+                <strong>Kategori:</strong>
+
+                @if (Model.Kategori != null)
+                {
+                    @Model.Kategori.KategoriAdi
+                }
+                else
+                {
+                    <span>Kategorisiz</span>
+                }
+
+            </p>
+
+        </div>
+
+        <form asp-action="DeleteConfirmed" method="post">
+
+            <input type="hidden" asp-for="UrunID" />
+
+            <button type="submit"
+                    class="btn btn-danger">
+                🗑️ Evet, Sil
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                ← Vazgeç
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

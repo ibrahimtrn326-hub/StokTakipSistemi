@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="home-container">
+
+    <div class="home-content">
+
+        <div class="home-icon">
+            📦
+        </div>
+
+        <h1 class="home-title">
+            Stok Takip Sistemi
+        </h1>
+
+        <p class="home-description">
+            Ürünlerinizi ve kategorilerinizi kolayca yönetin.
+        </p>
+
+        <div class="home-buttons">
+
+            <a asp-controller="Urun"
+               asp-action="Index"
+               class="home-btn primary">
+                📦 Ürünler
+            </a>
+
+            <a asp-controller="Kategori"
+               asp-action="Index"
+               class="home-btn secondary">
+                📂 Kategoriler
+            </a>
+
+            <a asp-controller="Dashboard"
+               asp-action="Index"
+               class="home-btn dashboard-btn">
+                📊 Dashboard'u Gör
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

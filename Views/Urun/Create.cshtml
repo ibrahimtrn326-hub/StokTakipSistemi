@@ -1,0 +1,117 @@
+﻿@model StokTakipSistemi.Models.Urun
+
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+}
+
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">📦 Yeni Ürün Ekle</h1>
+
+    <div class="dashboard-chart mt-4">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+
+                <label asp-for="UrunAdi" class="form-label text-light">
+                    Ürün Adı
+                </label>
+
+                <input asp-for="UrunAdi"
+                       class="form-control"
+                       placeholder="Ürün adı" />
+
+                <span asp-validation-for="UrunAdi"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label asp-for="Fiyat" class="form-label text-light">
+                    Fiyat
+                </label>
+
+                <input asp-for="Fiyat"
+                       class="form-control"
+                       type="number"
+                       step="0.01"
+                       placeholder="0.00" />
+
+                <span asp-validation-for="Fiyat"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label asp-for="Stok" class="form-label text-light">
+                    Stok
+                </label>
+
+                <input asp-for="Stok"
+                       class="form-control"
+                       type="number"
+                       placeholder="Stok miktarı" />
+
+                <span asp-validation-for="Stok"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label asp-for="KategoriID"
+                       class="form-label text-light">
+                    Kategori
+                </label>
+
+                <select asp-for="KategoriID"
+                        class="form-select">
+
+                    <option value="">
+                        -- Kategori Seçin --
+                    </option>
+
+                    @foreach (var kategori in ViewBag.Kategoriler)
+                    {
+                        <option value="@kategori.KategoriID">
+                            @kategori.KategoriAdi
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+
+            <div class="d-flex gap-2">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    💾 Kaydet
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    ← Geri Dön
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

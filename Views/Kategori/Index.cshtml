@@ -1,0 +1,82 @@
+﻿@model IEnumerable<StokTakipSistemi.Models.Kategori>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">Kategoriler</h1>
+
+    <div class="dashboard-chart mt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h3>📂 Kategori Listesi</h3>
+
+            <a asp-action="Create" class="btn btn-primary">
+                ➕ Yeni Kategori Ekle
+            </a>
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <p class="text-light">
+                Henüz kategori bulunmuyor.
+            </p>
+        }
+        else
+        {
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Kategori Adı</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var kategori in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @kategori.KategoriID
+                            </td>
+
+                            <td>
+                                @kategori.KategoriAdi
+                            </td>
+
+                            <td>
+
+                                <form asp-action="Delete" method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@kategori.KategoriID" />
+
+                                    <button type="submit"
+                                            class="btn btn-danger">
+                                        🗑️ Sil
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+        }
+
+    </div>
+
+</div>

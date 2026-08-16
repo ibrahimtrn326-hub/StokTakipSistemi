@@ -1,0 +1,47 @@
+﻿@model StokTakipSistemi.Models.Kategori
+
+@{
+    ViewData["Title"] = "Yeni Kategori Ekle";
+}
+
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">Yeni Kategori Ekle</h1>
+
+    <div class="dashboard-chart mt-4">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+
+                <label asp-for="KategoriAdi" class="form-label text-light">
+                    Kategori Adı
+                </label>
+
+                <input asp-for="KategoriAdi"
+                       class="form-control"
+                       placeholder="Örneğin: Bilgisayar" />
+
+                <span asp-validation-for="KategoriAdi"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <button type="submit" class="btn btn-primary">
+                    💾 Kaydet
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    ← Geri Dön
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
